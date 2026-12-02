@@ -47,7 +47,7 @@ links:
 url_pdf: ''
 url_code: ''
 url_dataset: ''
-url_poster: 'poster.pdf'
+url_poster: ''
 url_project: ''
 url_slides: ''
 url_source: ''

@@ -34,3 +34,13 @@
   for = "/uploads/CV.pdf"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[redirects]]
+  from = "/publication/counting-lll/NCTCS2026.pdf"
+  to = "/talks/NCTCS2026.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/publication/localsample/poster.pdf"
+  to = "/talks/NewCornerstone2025_poster.pdf"
+  status = 301

@@ -27,6 +27,8 @@ featured: false
 links:
   - name: arXiv
     url: https://arxiv.org/abs/2610.40510
+  - name: slides
+    url: 'Zero_Freeness_RSB.pdf'
   - name: recording
     url: https://drive.google.com/file/d/1QLxxMXCTNELqjcPvFp6l58M_BnVIMmwZ/view?usp=sharing
 

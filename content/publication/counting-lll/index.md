@@ -28,8 +28,8 @@ featured: false
 links:
   - name: arXiv
     url: https://arxiv.org/abs/2608.08616
-  - name: slides_NCTCS26
-    url: 'NCTCS2026.pdf'
+  - name: slides
+    url: 'Counting_and_Sampling_LLL.pdf'
   - name: recording
     url: https://drive.google.com/file/d/19mw2XpKvJaLSEtlQKndDsp14JCnjT9mg/view?usp=sharing
 
