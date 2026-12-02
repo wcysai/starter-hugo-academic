@@ -1,0 +1,121 @@
+{{/* Minimal Editorial About widget — classic single-column scholarly layout inspired by jemdoc */}}
+{{ $ := .root }}
+{{ $page := .page }}
+
+{{ $author := "" }}
+{{ if .author }}
+  {{ $author = .author }}
+{{ else }}
+  {{ $author = $page.Params.author }}
+{{ end }}
+
+{{ $person_page_path := (printf "/authors/%s" $author) }}
+{{ $person_page := site.GetPage $person_page_path }}
+{{ if not $person_page }}
+  {{ errorf "Could not find an author page at `%s`." $person_page_path }}
+{{ end }}
+{{ $person := $person_page.Params }}
+{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
+{{ $avatar_shape := site.Params.features.avatar.shape | default "square" }}
+
+<div class="editorial-about">
+  <div class="editorial-hero">
+    <div class="editorial-portrait-col">
+      {{ if site.Params.features.avatar.gravatar }}
+        <img class="avatar editorial-avatar {{ if eq $avatar_shape "square" }}avatar-square{{ else }}avatar-circle{{ end }}"
+             src="https://s.gravatar.com/avatar/{{ md5 $person.email }}?s=360"
+             alt="{{ $person_page.Title }}">
+      {{ else if $avatar }}
+        {{ $avatar_image := $avatar.Fill "400x400 Center" }}
+        <img class="avatar editorial-avatar {{ if eq $avatar_shape "square" }}avatar-square{{ else }}avatar-circle{{ end }}"
+             width="176" height="176"
+             src="{{ $avatar_image.RelPermalink }}"
+             alt="{{ $person_page.Title }}">
+      {{ end }}
+    </div>
+
+    <div class="editorial-identity-col">
+      <h1 class="editorial-name">
+        {{- $person_page.Title -}}
+        {{- if eq $author "admin" }} <span class="editorial-name-cjk">王淳扬</span>{{ end -}}
+      </h1>
+
+      <div class="editorial-affil">
+        {{ with $person.role }}<p class="editorial-role">{{ . | markdownify | emojify }}</p>{{ end }}
+        {{ range $person.organizations }}
+          <p class="editorial-org">
+            {{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}
+            <span>{{ .name }}</span>
+            {{ if .url }}</a>{{ end }}
+          </p>
+        {{ end }}
+      </div>
+
+      {{ with $person.education }}
+      <ul class="editorial-edu-compact">
+        {{ range .courses }}
+        <li>
+          <span class="editorial-edu-degree">{{ .course }}</span>,
+          <span class="editorial-edu-inst">{{ .institution }}</span>
+          {{ with .year }} <span class="editorial-edu-year">({{ . }})</span>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+      {{ end }}
+
+      <ul class="editorial-social" aria-label="Links">
+        {{ range $person.social }}
+          {{ $pack := or .icon_pack "fas" }}
+          {{ $pack_prefix := $pack }}
+          {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+            {{ $pack_prefix = "fa" }}
+          {{ end }}
+          {{ $link := .link }}
+          {{ $scheme := (urls.Parse $link).Scheme }}
+          {{ $target := "" }}
+          {{ if not $scheme }}
+            {{ $link = .link | relLangURL }}
+          {{ else if in (slice "http" "https") $scheme }}
+            {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+          {{ end }}
+          {{ $label := .icon }}
+          {{ if eq .icon "envelope" }}{{ $label = "Email" }}
+          {{ else if or (eq .icon "google-scholar") (eq .icon "graduation-cap") }}{{ $label = "Google Scholar" }}
+          {{ else if eq .icon "dblp" }}{{ $label = "DBLP" }}
+          {{ else if eq .icon "github" }}{{ $label = "GitHub" }}
+          {{ else if eq .icon "cv" }}{{ $label = "CV" }}
+          {{ else if eq .icon "link" }}{{ $label = "Homepage" }}
+          {{ end }}
+          <li>
+            <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ $label }}">
+              <i class="{{ $pack }} {{ $pack_prefix }}-{{ .icon }}" aria-hidden="true"></i>
+              <span>{{ $label }}</span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+
+  {{ if $person_page.Content }}
+  <div class="editorial-bio-block">
+    {{ if and $page.Params.widget $page.Title }}
+      <h2 class="editorial-subhead">{{ $page.Title | markdownify | emojify }}</h2>
+    {{ end }}
+    <div class="article-style">
+      {{ $person_page.Content }}
+    </div>
+  </div>
+  {{ end }}
+
+  {{ with $person.interests }}
+  <div class="editorial-interests-block">
+    <h2 class="editorial-subhead">{{ i18n "interests" | markdownify }}</h2>
+    <ul class="editorial-interests-list">
+      {{ range . }}
+        <li>{{ . | markdownify | emojify }}</li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</div>

@@ -19,8 +19,8 @@ bio: I am a fourth-year Ph.D. student in the Theory Group at Nanjing University,
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=LNN-MXQAAAAJ&hl=en
   - icon: link
     icon_pack: fas

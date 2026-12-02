@@ -1,5 +1,7 @@
 ---
-title: 'Counting random k-SAT near the satisfiability threshold'
+title: 'Counting Random $k$-SAT Near the Satisfiability Threshold'
+seo:
+  title: 'Counting Random k-SAT Near the Satisfiability Threshold | {brand}'
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here
@@ -40,7 +42,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2411.02980
+  url: https://arxiv.org/abs/2411.02980
 - name: STOC_ver
   url: https://dl.acm.org/doi/10.1145/3717823.3718163
 - name: slides_STOC25

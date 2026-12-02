@@ -1,5 +1,5 @@
 ---
-title: 'Deterministic counting Lovász local lemma beyond linear programming'
+title: 'Deterministic Counting Lovász Local Lemma Beyond Linear Programming'
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here
@@ -41,7 +41,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2212.14847
+  url: https://arxiv.org/abs/2212.14847
 - name: SODA_ver
   url: https://epubs.siam.org/doi/10.1137/1.9781611977554.ch130
 - name: slides_SODA23

@@ -20,8 +20,8 @@ bio: I am a Reader in Algorithms and Complexity in the School of Informatics at 
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=993eudcAAAAJ&hl=en
   - icon: link
     icon_pack: fas

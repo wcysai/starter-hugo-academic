@@ -19,8 +19,8 @@ bio: I am an Associate Professor in the Theory Group at the Department of Comput
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=x05pAVUAAAAJ&hl=en
   - icon: link
     icon_pack: fas

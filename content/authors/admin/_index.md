@@ -6,7 +6,7 @@ title: Chunyang Wang
 superuser: true
 
 # Role/position/tagline
-role: Postdoc
+role: Project Researcher (Postdoc)
 # Organizations/Affiliations to show in About widget
 organizations:
   - name: National Institute of Informatics
@@ -24,12 +24,12 @@ interests:
 # Education to show in About widget
 education:
   courses:
-    - course: BSc in Computer Science
-      institution: Nanjing University (NJU)
-      year: 2016-2020
     - course: Ph.D. in Computer Science
       institution: Nanjing University (NJU)
-      year: 2020-2025
+      year: 2020–2025
+    - course: B.Sc. in Computer Science
+      institution: Nanjing University (NJU)
+      year: 2016–2020
 
 # Social/Academic Networking
 # For available icons, see: https://wowchemy.com/docs/getting-started/page-builder/#icons
@@ -39,19 +39,18 @@ social:
   - icon: envelope
     icon_pack: fas
     link: '/#contact'
-  - icon: graduation-cap # Alternatively, use `google-scholar` icon from `ai` icon pack
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=GobCKH4AAAAJ&hl=en
+  - icon: dblp
+    icon_pack: ai
+    link: https://dblp.org/pid/69/1950-3.html
   - icon: github
     icon_pack: fab
     link: https://github.com/wcysai
-
-# Link to a PDF of your resume/CV.
-# To use: copy your resume to `static/uploads/resume.pdf`, enable `ai` icons in `params.toml`,
-# and uncomment the lines below.
-# - icon: cv
-#   icon_pack: ai
-#   link: uploads/CV.pdf
+  - icon: cv
+    icon_pack: ai
+    link: uploads/CV.pdf
 
 # Enter email to display Gravatar (if Gravatar enabled in Config)
 email: ''
@@ -59,8 +58,8 @@ email: ''
 # Highlight the author in author lists? (true/false)
 highlight_name: true
 ---
-I am Chunyang Wang (王淳扬), currently a project researcher (postdoc) in the [National Institute of Informatics](http://www.nii.ac.jp/en/) (NII, 国立情報学研究所), hosted by [Prof. Yuichi Yoshida](https://research.nii.ac.jp/~yyoshida/).
+I am Chunyang Wang (王淳扬), currently a project researcher (postdoc) in the [National Institute of Informatics](https://www.nii.ac.jp/en/) (NII, 国立情報学研究所), hosted by [Prof. Yuichi Yoshida](https://research.nii.ac.jp/~yyoshida/).
 
-Prior to that, I received my Ph.D. degree in the [Theory Group](http://tcs.nju.edu.cn/) in the [Department of Computer Science and Technology](http://cs.nju.edu.cn/) at [Nanjing University](http://nju.edu.cn/), where I was fortunate to have [Prof. Yitong Yin](http://tcs.nju.edu.cn/yinyt/) be my advisor. 
+Prior to that, I received my Ph.D. degree in the [Theory Group](https://tcs.nju.edu.cn/) in the [Department of Computer Science and Technology](https://cs.nju.edu.cn/) at [Nanjing University](https://www.nju.edu.cn/), where I was fortunate to have [Prof. Yitong Yin](https://tcs.nju.edu.cn/yinyt/) be my advisor.
 
 My research interest lies in a broad aspect of computer science. Currently, I am focusing on algorithms for counting and sampling, as well as algorithmic stability. 

@@ -1,0 +1,36 @@
+# Theme metadata — Minimal Editorial (inspired by classic scholarly jemdoc)
+name = "Editorial"
+
+[light]
+  # Primary & links (Oxford navy)
+  primary = "#1e3a5f"
+  link = "#1e3a5f"
+  link_hover = "#142947"
+
+  # Menu
+  menu_primary = "#fbfaf7"
+  menu_text = "#57534e"
+  menu_text_active = "#1e3a5f"
+  menu_title = "#1c1917"
+
+  # Paper canvas (unified calm background, jemdoc-style hairline dividers instead of heavy color bands)
+  background = "#fbfaf7"
+  home_section_odd = "#fbfaf7"
+  home_section_even = "#fbfaf7"
+
+[dark]
+  # Primary & links
+  primary = "#8cb4e8"
+  link = "#8cb4e8"
+  link_hover = "#b6d2f5"
+
+  # Menu
+  menu_primary = "#151412"
+  menu_text = "#a0998e"
+  menu_text_active = "#8cb4e8"
+  menu_title = "#f2eee6"
+
+  # Warm nocturne canvas
+  background = "#151412"
+  home_section_odd = "#151412"
+  home_section_even = "#151412"

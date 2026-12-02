@@ -1,0 +1,88 @@
+{{/* Highwire Press (Google Scholar / Zotero) citation metadata for publications & Person JSON-LD for homepage */}}
+{{- if and .IsPage (eq .Type "publication") -}}
+  {{- $clean_title := replace .Title "$" "" -}}
+  <meta name="citation_title" content="{{ $clean_title }}">
+  {{- range (.GetTerms "authors") -}}
+    <meta name="citation_author" content="{{ .LinkTitle }}">
+  {{- end -}}
+
+  {{- $pub_types := .Params.publication_types | default (slice) -}}
+  {{- $is_preprint := in $pub_types "3" -}}
+  {{- $pub_text := .Params.publication | default "" -}}
+  {{- $pub_date := .Date.Format "2006/01/02" -}}
+  {{- if not $is_preprint -}}
+    {{- $years := findRE "20[0-9]{2}" $pub_text -}}
+    {{- if gt (len $years) 0 -}}
+      {{- $pub_date = index $years (sub (len $years) 1) -}}
+    {{- end -}}
+  {{- end -}}
+  <meta name="citation_publication_date" content="{{ $pub_date }}">
+
+  {{- if not $is_preprint -}}
+    {{- if findRE "SICOMP" $pub_text -}}
+      <meta name="citation_journal_title" content="SIAM Journal on Computing">
+    {{- else if ne $pub_text "" -}}
+      {{- $conf := replaceRE "(?i)^\\s*in the\\s+" "" (index (split $pub_text "<br>") 0) -}}
+      <meta name="citation_conference_title" content="{{ trim $conf " " }}">
+    {{- end -}}
+  {{- end -}}
+
+  {{- $arxiv_id := "" -}}
+  {{- $doi := .Params.doi | default "" -}}
+  {{- range .Params.links -}}
+    {{- if and (eq $arxiv_id "") (eq (lower .name) "arxiv") -}}
+      {{- $m := findRE "[0-9]{4}\\.[0-9]{4,5}" .url -}}
+      {{- if gt (len $m) 0 -}}
+        {{- $arxiv_id = index $m 0 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and (eq $doi "") (in .url "doi/") -}}
+      {{- $doi = replaceRE "^.*doi/" "" .url -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $arxiv_id -}}
+    <meta name="citation_arxiv_id" content="{{ . }}">
+    <meta name="citation_pdf_url" content="https://arxiv.org/pdf/{{ . }}.pdf">
+  {{- end -}}
+  {{- with $doi -}}
+    <meta name="citation_doi" content="{{ . }}">
+  {{- end -}}
+{{- end -}}
+
+{{- if .IsHome -}}
+  {{- $sharing := resources.GetMatch (path.Join "media" "sharing.*") -}}
+  {{- $img_url := printf "%smedia/icon.png" site.BaseURL -}}
+  {{- with $sharing -}}{{- $img_url = .Permalink -}}{{- end -}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Chunyang Wang",
+    "alternateName": "王淳扬",
+    "url": "{{ site.BaseURL }}",
+    "image": "{{ $img_url }}",
+    "jobTitle": "Project Researcher (Postdoc)",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "National Institute of Informatics",
+      "url": "https://www.nii.ac.jp/en/"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Nanjing University",
+      "url": "https://www.nju.edu.cn"
+    },
+    "knowsAbout": [
+      "Theoretical Computer Science",
+      "Counting and Sampling Algorithms",
+      "Computational Phase Transitions",
+      "Algorithmic Stability"
+    ],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=GobCKH4AAAAJ&hl=en",
+      "https://dblp.org/pid/69/1950-3.html",
+      "https://github.com/wcysai"
+    ]
+  }
+  </script>
+{{- end -}}

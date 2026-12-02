@@ -20,9 +20,9 @@ bio: I am a professor in the Theory Group at the School of Computer Science, Nan
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
-    link: https://scholar.google.com/citations?user=IV49eb4AAAAJ&hl=en&oi=sra
+  - icon: google-scholar
+    icon_pack: ai
+    link: https://scholar.google.com/citations?user=IV49eb4AAAAJ&hl=en
   - icon: link
     icon_pack: fas
     link: https://tcs.nju.edu.cn/yinyt/

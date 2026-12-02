@@ -6,7 +6,7 @@ title: Graham Freifeld
 superuser: false
 
 # Role/position/tagline
-role: Ph.D. Student
+role: Ph.D., University of Edinburgh (2026)
 
 # Organizations/Affiliations to show in About widget
 organizations:
@@ -14,7 +14,7 @@ organizations:
     url: https://informatics.ed.ac.uk/
     
 # Short bio (displayed in user profile at end of posts)
-bio: I am a Ph.D. student in the School of Informatics at the University of Edinburgh, advised by Heng Guo. My research interests are algorithms and complexity for counting and sampling problems, including counting and reconfiguration of planar structures.
+bio: I received my Ph.D. in Computer Science from the School of Informatics at the University of Edinburgh (2022–2026), advised by Heng Guo. My research interests are algorithms and complexity for counting and sampling problems, including counting and reconfiguration of planar structures.
 
 
 
@@ -22,7 +22,7 @@ bio: I am a Ph.D. student in the School of Informatics at the University of Edin
 social:
   - icon: link
     icon_pack: fas
-    link: https://gfreifeld.github.io/index.html
+    link: https://gfreifeld.github.io/
 
 # Link to a PDF of your resume/CV.
 # To use: copy your resume to `static/uploads/resume.pdf`, enable `ai` icons in `params.toml`,

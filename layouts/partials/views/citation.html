@@ -1,0 +1,67 @@
+{{/* Minimal Editorial scholarly citation view (no inline Abstract button; titles link to full publication page) */}}
+{{ $item := .item }}
+{{ $pub_types := $item.Params.publication_types | default (slice) }}
+{{ $is_preprint := in $pub_types "3" }}
+{{ $pub_text := $item.Params.publication | default "" }}
+
+{{/* Extract compact venue badges automatically from publication metadata */}}
+{{ $badges := slice }}
+{{ if $is_preprint }}
+  {{ $badges = $badges | append (dict "label" (printf "Preprint · %s" ($item.Date.Format "Jan 2006")) "kind" "preprint") }}
+{{ else }}
+  {{ $conf_matches := findRE "(STOC|FOCS|SODA|RANDOM|APPROX|ICALP|ITCS|SPAA|PODC|COLT|NeurIPS|ICML|AAAI)\\s+([0-9]{4})" $pub_text }}
+  {{ range $conf_matches }}
+    {{ $short := replaceRE "^([A-Za-z]+)\\s+[0-9]{2}([0-9]{2})$" "$1 '$2" . }}
+    {{ $badges = $badges | append (dict "label" $short "kind" "conf") }}
+  {{ end }}
+  {{ if findRE "SICOMP" $pub_text }}
+    {{ $j_year := findRE "\\([0-9]{4}\\)" (replaceRE "^.*SICOMP" "SICOMP" $pub_text) }}
+    {{ $j_label := "SICOMP" }}
+    {{ if gt (len $j_year) 0 }}
+      {{ $j_label = printf "SICOMP '%s" (replaceRE "^\\([0-9]{2}([0-9]{2})\\)$" "$1" (index $j_year 0)) }}
+    {{ end }}
+    {{ $badges = $badges | append (dict "label" $j_label "kind" "journal") }}
+  {{ else if findRE "JACM" $pub_text }}
+    {{ $badges = $badges | append (dict "label" "JACM" "kind" "journal") }}
+  {{ else if findRE "TOCT" $pub_text }}
+    {{ $badges = $badges | append (dict "label" "TOCT" "kind" "journal") }}
+  {{ end }}
+{{ end }}
+
+{{/* Clean venue display lines (capitalize leading "in the" -> "In the", split <br> into tidy lines) */}}
+{{ $clean_pub := replaceRE "(?i)^\\s*in the " "In the " $pub_text }}
+{{ $venue_lines := split $clean_pub "<br>" }}
+
+<article class="pub-list-item view-citation editorial-pub-item">
+  <div class="pub-header-row">
+    <h3 class="pub-title">
+      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>
+    </h3>
+    {{ if gt (len $badges) 0 }}
+    <div class="pub-badges">
+      {{ range $badges }}
+        <span class="pub-badge pub-badge-{{ .kind }}">{{ .label }}</span>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+
+  <div class="pub-authors article-metadata li-cite-author">
+    {{ partial "page_metadata_authors" $item }}
+  </div>
+
+  {{ if and (not $is_preprint) (ne $pub_text "") }}
+  <div class="pub-venue">
+    {{ range $venue_lines }}
+      {{ $line := trim . " " }}
+      {{ if $line }}
+        <span class="pub-venue-line">{{ $line | markdownify }}</span>
+      {{ end }}
+    {{ end }}
+  </div>
+  {{ end }}
+
+  <div class="pub-links">
+    {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+  </div>
+</article>

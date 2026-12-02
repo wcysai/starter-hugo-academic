@@ -1,0 +1,154 @@
+{{- define "main" -}}
+{{ $pub_types := partial "functions/get_pub_types" $ }}
+{{ $pub_type_param := .Params.publication_types | default (slice 0) }}
+{{ $pub_type := (int (index $pub_type_param 0)) | default 0 }}
+{{ if gt $pub_type (sub (len $pub_types) 1) }}
+  {{ $pub_type = 0 }}
+{{ end }}
+
+{{ $is_preprint := eq $pub_type 3 }}
+{{ $pub_text := .Params.publication | default "" }}
+{{ $clean_pub := replaceRE "(?i)^\\s*in the " "In the " $pub_text }}
+{{ $venue_lines := split $clean_pub "<br>" }}
+
+{{/* Extract venue badges consistent with homepage citation view */}}
+{{ $badges := slice }}
+{{ if $is_preprint }}
+  {{ $badges = $badges | append (dict "label" (printf "Preprint · %s" (.Date.Format "Jan 2006")) "kind" "preprint") }}
+{{ else }}
+  {{ $conf_matches := findRE "(STOC|FOCS|SODA|RANDOM|APPROX|ICALP|ITCS|SPAA|PODC|COLT|NeurIPS|ICML|AAAI)\\s+([0-9]{4})" $pub_text }}
+  {{ range $conf_matches }}
+    {{ $short := replaceRE "^([A-Za-z]+)\\s+[0-9]{2}([0-9]{2})$" "$1 '$2" . }}
+    {{ $badges = $badges | append (dict "label" $short "kind" "conf") }}
+  {{ end }}
+  {{ if findRE "SICOMP" $pub_text }}
+    {{ $j_year := findRE "\\([0-9]{4}\\)" (replaceRE "^.*SICOMP" "SICOMP" $pub_text) }}
+    {{ $j_label := "SICOMP" }}
+    {{ if gt (len $j_year) 0 }}
+      {{ $j_label = printf "SICOMP '%s" (replaceRE "^\\([0-9]{2}([0-9]{2})\\)$" "$1" (index $j_year 0)) }}
+    {{ end }}
+    {{ $badges = $badges | append (dict "label" $j_label "kind" "journal") }}
+  {{ else if findRE "JACM" $pub_text }}
+    {{ $badges = $badges | append (dict "label" "JACM" "kind" "journal") }}
+  {{ else if findRE "TOCT" $pub_text }}
+    {{ $badges = $badges | append (dict "label" "TOCT" "kind" "journal") }}
+  {{ end }}
+{{ end }}
+
+<div class="pub editorial-pub-single">
+  <div class="article-container pt-4">
+    <nav class="pub-back-nav" aria-label="Breadcrumb">
+      <a href="{{ if $is_preprint }}/#preprints{{ else }}/#publications{{ end }}">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+        <span>Back to {{ if $is_preprint }}Preprints{{ else }}Publications{{ end }}</span>
+      </a>
+    </nav>
+
+    <header class="pub-single-header">
+      <div class="pub-single-meta-top">
+        {{ range $badges }}
+          <span class="pub-badge pub-badge-{{ .kind }}">{{ .label }}</span>
+        {{ end }}
+      </div>
+
+      <h1 class="pub-single-title">{{ .Title }}</h1>
+
+      <div class="article-metadata pub-single-authors">
+        {{ partial "page_metadata_authors" . }}
+      </div>
+
+      {{ if and (not $is_preprint) (ne $pub_text "") }}
+      <div class="pub-single-venue">
+        {{ range $venue_lines }}
+          {{ $line := trim . " " }}
+          {{ if $line }}
+            <span class="pub-venue-line">{{ $line | markdownify }}</span>
+          {{ end }}
+        {{ end }}
+      </div>
+      {{ end }}
+
+      <div class="btn-links pub-single-links">
+        {{ partial "page_links" (dict "page" . "is_list" 0) }}
+      </div>
+    </header>
+
+    {{ if .Params.abstract }}
+    <section class="pub-single-section">
+      <h2 class="editorial-subhead">{{ i18n "abstract" }}</h2>
+      <div class="pub-abstract editorial-abstract">
+        {{ range (split .Params.abstract "<br>") }}
+          {{ $para := trim . " \n\r" }}
+          {{ if $para }}
+            <p>{{ $para | markdownify }}</p>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+
+    {{ if .Content }}
+    <div class="article-style">{{ .Content }}</div>
+    {{ end }}
+
+    {{ $bib := .Resources.GetMatch "cite.bib" }}
+    {{ with $bib }}
+      {{ $bib_text := trim .Content " \n\r" }}
+      {{ if $bib_text }}
+      <section class="pub-single-section pub-bibtex-section">
+        <details class="pub-bibtex-details">
+          <summary>
+            <span><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</span>
+          </summary>
+          <div class="pub-bibtex-box">
+            <div class="pub-bibtex-toolbar">
+              <button type="button" class="pub-bibtex-copy" data-copy-bibtex>
+                <i class="far fa-copy" aria-hidden="true"></i>
+                <span>Copy BibTeX</span>
+              </button>
+              <a class="pub-bibtex-download" href="{{ .RelPermalink }}" download="cite.bib">
+                <i class="fas fa-download" aria-hidden="true"></i>
+                <span>Download .bib</span>
+              </a>
+            </div>
+            <pre class="pub-bibtex-code"><code>{{ $bib_text }}</code></pre>
+          </div>
+        </details>
+      </section>
+      <script>
+        (function () {
+          var btn = document.querySelector('[data-copy-bibtex]');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            var code = btn.closest('.pub-bibtex-box').querySelector('code');
+            if (!code) return;
+            var label = btn.querySelector('span');
+            var orig = label.textContent;
+            function done() {
+              label.textContent = 'Copied';
+              btn.classList.add('is-copied');
+              setTimeout(function () {
+                label.textContent = orig;
+                btn.classList.remove('is-copied');
+              }, 1600);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code.textContent).then(done);
+            } else {
+              var ta = document.createElement('textarea');
+              ta.value = code.textContent;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand('copy'); done(); } catch (e) {}
+              document.body.removeChild(ta);
+            }
+          });
+        })();
+      </script>
+      {{ end }}
+    {{ end }}
+
+    {{ partial "page_footer" . }}
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,73 @@
+{{/* Minimal Editorial Contact widget with anti-spam one-click copy */}}
+{{ $ := .root }}
+{{ $st := .page }}
+{{ $autolink := default true $st.Params.content.autolink }}
+{{ $data := $st.Params.content }}
+
+<div class="col-12">
+  {{ with $st.Content }}{{ . }}{{ end }}
+
+  <ul class="fa-ul editorial-contact-list">
+    {{ if $data.email }}
+    <li class="editorial-contact-email-row">
+      <i class="fa-li fas fa-envelope" aria-hidden="true"></i>
+      <span id="person-email">
+        {{- if $autolink }}<a href="mailto:{{ $data.email }}">{{ $data.email }}</a>{{ else }}{{ $data.email }}{{ end -}}
+      </span>
+      <button type="button" class="contact-copy-btn" data-copy-obfuscated-email aria-label="Copy email address">
+        <i class="far fa-copy" aria-hidden="true"></i>
+        <span>Copy</span>
+      </button>
+    </li>
+    {{ end }}
+
+    {{ $addr := $data.address }}
+    {{ if or $addr.street $addr.city $addr.region $addr.postcode $addr.country }}
+      {{ $parts := slice }}
+      {{ with $addr.street }}{{ $parts = $parts | append . }}{{ end }}
+      {{ with $addr.city }}{{ $parts = $parts | append . }}{{ end }}
+      {{ with $addr.region }}{{ $parts = $parts | append . }}{{ end }}
+      {{ with $addr.postcode }}{{ $parts = $parts | append . }}{{ end }}
+      {{ with $addr.country }}{{ $parts = $parts | append . }}{{ end }}
+      <li>
+        <i class="fa-li fas fa-map-marker-alt" aria-hidden="true"></i>
+        <span id="person-address">{{ delimit $parts ", " }}</span>
+      </li>
+    {{ end }}
+  </ul>
+</div>
+
+{{ if $data.email }}
+<script>
+  (function () {
+    var btn = document.querySelector('[data-copy-obfuscated-email]');
+    var el = document.getElementById('person-email');
+    if (!btn || !el) return;
+    btn.addEventListener('click', function () {
+      var raw = (el.textContent || '').trim()
+        .replace(/\s+AT\s+/gi, '@')
+        .replace(/\s+DOT\s+/gi, '.');
+      var label = btn.querySelector('span');
+      var orig = label.textContent;
+      function done() {
+        label.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        setTimeout(function () {
+          label.textContent = orig;
+          btn.classList.remove('is-copied');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+</script>
+{{ end }}

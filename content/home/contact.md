@@ -25,5 +25,5 @@ content:
     country_code: JP
 
 design:
-  columns: '2'
+  columns: '1'
 ---

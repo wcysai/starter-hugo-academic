@@ -1,0 +1,43 @@
+{{- define "main" -}}
+{{ $pages := .RegularPages.ByDate.Reverse }}
+{{ $preprints := slice }}
+{{ $published := slice }}
+{{ range $pages }}
+  {{ $types := .Params.publication_types | default (slice) }}
+  {{ if in $types "3" }}
+    {{ $preprints = $preprints | append . }}
+  {{ else }}
+    {{ $published = $published | append . }}
+  {{ end }}
+{{ end }}
+
+<div class="universal-wrapper pt-4 editorial-pub-archive">
+  <nav class="pub-back-nav" aria-label="Breadcrumb">
+    <a href="/">
+      <i class="fas fa-arrow-left" aria-hidden="true"></i>
+      <span>Back to Home</span>
+    </a>
+  </nav>
+
+  <h1 class="editorial-archive-title">{{ .Title }}</h1>
+  <p class="pub-alphabetical-note">Authors are listed alphabetically across preprints and publications, following theoretical computer science convention.</p>
+
+  {{ if gt (len $preprints) 0 }}
+  <section class="editorial-archive-section">
+    <h2 class="editorial-subhead">Preprints</h2>
+    {{ range $preprints }}
+      {{ partial "views/citation" (dict "item" .) }}
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ if gt (len $published) 0 }}
+  <section class="editorial-archive-section">
+    <h2 class="editorial-subhead">Publications</h2>
+    {{ range $published }}
+      {{ partial "views/citation" (dict "item" .) }}
+    {{ end }}
+  </section>
+  {{ end }}
+</div>
+{{- end -}}

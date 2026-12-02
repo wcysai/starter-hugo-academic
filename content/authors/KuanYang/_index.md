@@ -18,8 +18,8 @@ bio: I am a tenure-track Associate Professor in the John Hopcroft Center for Com
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=-NSo9GkAAAAJ&hl=en
   - icon: link
     icon_pack: fas

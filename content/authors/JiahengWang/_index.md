@@ -20,8 +20,8 @@ bio: I am a HIIT Postdoctoral Fellow at the University of Helsinki, hosted by Mi
 
 
 social:
-  - icon: graduation-cap
-    icon_pack: fas
+  - icon: google-scholar
+    icon_pack: ai
     link: https://scholar.google.com/citations?user=sIplfzsAAAAJ&hl=en
   - icon: link
     icon_pack: fas

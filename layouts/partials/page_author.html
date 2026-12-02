@@ -1,0 +1,25 @@
+{{/* Author profile grid for publication & article pages */}}
+{{ if ne .Type "page" | and (not (or (eq site.Params.profile false) (eq .Params.profile false))) }}
+  {{ if and (not .Params.authors) (.Scratch.Get "superuser_username") }}
+    {{ $author_page := site.GetPage (printf "/%s/%s" "authors" (.Scratch.Get "superuser_username")) }}
+    <section class="pub-authors-section">
+      <h2 class="editorial-subhead">Author</h2>
+      <div class="pub-authors-grid">
+        {{ partial "page_author_card" (dict "author_page" $author_page) }}
+      </div>
+    </section>
+  {{ else if .Params.authors }}
+    {{ $taxonomy := "authors" }}
+    {{ $terms := .GetTerms $taxonomy }}
+    {{ if gt (len $terms) 0 }}
+    <section class="pub-authors-section">
+      <h2 class="editorial-subhead">Authors</h2>
+      <div class="pub-authors-grid">
+        {{ range $author_obj := $terms }}
+          {{ partial "page_author_card" (dict "author_page" $author_obj.Page) }}
+        {{ end }}
+      </div>
+    </section>
+    {{ end }}
+  {{ end }}
+{{ end }}

@@ -7,14 +7,20 @@ main:
   - name: About
     url: '#about'
     weight: 10
+  - name: Preprints
+    url: '#preprints'
+    weight: 20
   - name: Publications
     url: '#publications'
+    weight: 30
+  - name: CV
+    url: 'uploads/CV.pdf'
     weight: 40
   - name: Misc
     url: 'misc'
-    weight: 90
-  - name: CV
-    url: 'uploads/CV.pdf' 
+    weight: 50
+  - name: Contact
+    url: '#contact'
     weight: 60
 
 # Link to a PDF of your resume/CV from the menu.

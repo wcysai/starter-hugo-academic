@@ -1,0 +1,66 @@
+{{ $author_page := .author_page }}
+{{ $site_type := site.Params.marketing.seo.site_type | default "Person" }}
+{{- $has_profile := not (eq nil $author_page.Params.superuser) -}}
+
+{{ if $has_profile }}
+  {{ $is_self := eq $author_page.Params.superuser true }}
+  {{ $profile_url := "" }}
+  {{ if $is_self }}
+    {{ $profile_url = "/" }}
+  {{ else }}
+    {{ range $author_page.Params.social }}
+      {{ if and (eq $profile_url "") (eq .icon "link") }}
+        {{ $profile_url = .link }}
+      {{ end }}
+    {{ end }}
+    {{ if eq $profile_url "" }}
+      {{ range $author_page.Params.social }}
+        {{ if and (eq $profile_url "") (eq .icon "google-scholar") }}
+          {{ $profile_url = .link }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $ext_attrs := "" }}
+  {{ if and $profile_url (not $is_self) }}
+    {{ $ext_attrs = ` target="_blank" rel="noopener"` }}
+  {{ end }}
+  {{ $avatar := ($author_page.Resources.ByType "image").GetMatch "*avatar*" }}
+  {{/* Compute clean 2-letter monogram fallback when a coauthor has no avatar image */}}
+  {{ $parts := split (trim $author_page.Title " ") " " }}
+  {{ $initials := "" }}
+  {{ range first 2 $parts }}
+    {{ if gt (len .) 0 }}
+      {{ $initials = printf "%s%s" $initials (upper (substr . 0 1)) }}
+    {{ end }}
+  {{ end }}
+
+  <div class="media author-card editorial-author-card">
+    {{ if $avatar }}
+      {{ $avatar_image := $avatar.Fill "160x160 Smart" }}
+      {{ if $profile_url }}<a href="{{ $profile_url | safeURL }}" class="editorial-author-avatar-link"{{ $ext_attrs | safeHTMLAttr }}>{{ end }}
+        <img class="avatar editorial-author-avatar" src="{{ $avatar_image.RelPermalink }}" alt="{{ $author_page.Title }}" width="56" height="56">
+      {{ if $profile_url }}</a>{{ end }}
+    {{ else }}
+      {{ if $profile_url }}<a href="{{ $profile_url | safeURL }}" class="editorial-author-avatar-link"{{ $ext_attrs | safeHTMLAttr }}>{{ end }}
+        <span class="editorial-author-monogram" aria-hidden="true">{{ $initials }}</span>
+      {{ if $profile_url }}</a>{{ end }}
+    {{ end }}
+
+    <div class="media-body">
+      <h5 class="card-title">
+        {{ if $profile_url }}<a href="{{ $profile_url | safeURL }}"{{ $ext_attrs | safeHTMLAttr }}>{{ end }}{{ $author_page.Title }}{{ if $profile_url }}</a>{{ end }}
+      </h5>
+      {{ with $author_page.Params.role }}
+        <h6 class="card-subtitle">{{ . | markdownify | emojify }}</h6>
+      {{ end }}
+      {{ range first 1 $author_page.Params.organizations }}
+        <p class="editorial-author-org">{{ .name }}</p>
+      {{ end }}
+      {{ with $author_page.Params.bio }}
+        <p class="card-text">{{ . | markdownify | emojify }}</p>
+      {{ end }}
+      {{ partial "social_links" $author_page }}
+    </div>
+  </div>
+{{ end }}

@@ -12,7 +12,7 @@ authors:
 # Author notes (optional)
 
 date: '2022-04-04T08:00:00Z'
-doi: ''
+doi: '10.1109/FOCS54457.2022.00021'
 
 # Schedule page publish date (NOT publication's date).
 publishDate: '2022-04-04T08:00:00Z'
@@ -40,7 +40,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2204.01520
+  url: https://arxiv.org/abs/2204.01520
 - name: FOCS_ver
   url: https://ieeexplore.ieee.org/document/9996860
 - name: slides_FOCS22

@@ -1,5 +1,5 @@
 ---
-title: 'Towards derandomising Markov Chain Monte Carlo'
+title: 'Towards Derandomising Markov Chain Monte Carlo'
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here
@@ -36,7 +36,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2211.03487
+  url: https://arxiv.org/abs/2211.03487
 - name: FOCS_ver
   url: https://ieeexplore.ieee.org/document/10353137
 - name: SICOMP_ver

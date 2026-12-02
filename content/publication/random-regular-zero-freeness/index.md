@@ -1,5 +1,5 @@
 ---
-title: 'Zero-freeness for Random Regular Graphs up to the Replica Symmetry Breaking Threshold'
+title: 'Zero-Freeness for Random Regular Graphs up to the Replica Symmetry Breaking Threshold'
 
 authors:
   - ZejiaChen

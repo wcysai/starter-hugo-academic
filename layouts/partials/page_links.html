@@ -1,0 +1,135 @@
+{{/* Build-time curated, deterministically ordered publication links (replaces client-side custom_js.html) */}}
+{{ $is_list := .is_list }}
+{{ $page := .page }}
+
+{{ $journal_venues := slice "sicomp" "jacm" "toct" "talg" }}
+{{ $main_items := slice }}
+{{ $coauthor_items := slice }}
+
+{{/* Helper: collect custom links from frontmatter */}}
+{{ range $idx, $entry := $page.Params.links }}
+  {{ $raw := trim ($entry.name | default "") " " }}
+  {{ $low := lower $raw }}
+  {{ if not (in (slice "pdf" "doi" "cite") $low) }}
+    {{ $link := $entry.url | default "" }}
+    {{ $scheme := (urls.Parse $link).Scheme }}
+    {{ $external := false }}
+    {{ if not $scheme }}
+      {{ $resource := $page.Resources.GetMatch $link }}
+      {{ if $resource }}
+        {{ $link = $resource.RelPermalink }}
+      {{ else }}
+        {{ $link = $link | relURL }}
+      {{ end }}
+    {{ else if in (slice "http" "https") $scheme }}
+      {{ $external = true }}
+    {{ end }}
+
+    {{/* Format label, icon, rank, and primary styling */}}
+    {{ $label := $raw }}
+    {{ $icon := "fas fa-external-link-alt" }}
+    {{ $rank := 60 }}
+    {{ $is_primary := false }}
+    {{ $is_coauthor := in $raw "'s " }}
+
+    {{ if eq $low "arxiv" }}
+      {{ $label = "arXiv" }}
+      {{ $icon = "ai ai-arxiv" }}
+      {{ $rank = 10 }}
+      {{ $is_primary = true }}
+    {{ else if strings.HasSuffix $low "_ver" }}
+      {{ $venue := strings.TrimSuffix "_ver" $raw }}
+      {{ $venue_low := lower $venue }}
+      {{ $label = $venue }}
+      {{ $icon = "fas fa-external-link-alt" }}
+      {{ if in $journal_venues $venue_low }}
+        {{ $rank = 30 }}
+      {{ else }}
+        {{ $rank = 20 }}
+      {{ end }}
+    {{ else if strings.HasPrefix $low "slides_" }}
+      {{ $suffix := strings.TrimPrefix "slides_" $raw }}
+      {{ $pretty := replaceRE "^([A-Za-z]+)([0-9]{2})$" "$1 '$2" $suffix }}
+      {{ $label = printf "Slides · %s" $pretty }}
+      {{ $icon = "fas fa-desktop" }}
+      {{ $rank = 40 }}
+    {{ else if eq $low "slides" }}
+      {{ $label = "Slides" }}
+      {{ $icon = "fas fa-desktop" }}
+      {{ $rank = 40 }}
+    {{ else if eq $low "poster" }}
+      {{ $label = "Poster" }}
+      {{ $icon = "far fa-file-image" }}
+      {{ $rank = 45 }}
+    {{ else if eq $low "talk" }}
+      {{ $label = "Talk" }}
+      {{ $icon = "fas fa-play" }}
+      {{ $rank = 50 }}
+    {{ else if eq $low "recording" }}
+      {{ $label = "Recording" }}
+      {{ $icon = "fas fa-play" }}
+      {{ $rank = 50 }}
+    {{ else if $is_coauthor }}
+      {{ if in $low "talk" }}
+        {{ $icon = "fas fa-play" }}
+      {{ else if in $low "poster" }}
+        {{ $icon = "far fa-file-image" }}
+      {{ else }}
+        {{ $icon = "fas fa-desktop" }}
+      {{ end }}
+      {{ $rank = 70 }}
+    {{ end }}
+
+    {{ $item := dict "label" $label "url" $link "external" $external "icon" $icon "rank" $rank "idx" $idx "primary" $is_primary }}
+    {{ if $is_coauthor }}
+      {{ $coauthor_items = $coauthor_items | append $item }}
+    {{ else }}
+      {{ $main_items = $main_items | append $item }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* Built-in url_poster / url_slides / url_video / url_code / url_dataset */}}
+{{ with $page.Params.url_poster }}
+  {{ $link := . }}
+  {{ $resource := $page.Resources.GetMatch . }}
+  {{ if $resource }}{{ $link = $resource.RelPermalink }}{{ else if not (urls.Parse .).Scheme }}{{ $link = . | relURL }}{{ end }}
+  {{ $main_items = $main_items | append (dict "label" "Poster" "url" $link "external" true "icon" "far fa-file-image" "rank" 45 "idx" 100 "primary" false) }}
+{{ end }}
+
+{{ with $page.Params.url_slides }}
+  {{ $link := . }}
+  {{ $resource := $page.Resources.GetMatch . }}
+  {{ if $resource }}{{ $link = $resource.RelPermalink }}{{ else if not (urls.Parse .).Scheme }}{{ $link = . | relURL }}{{ end }}
+  {{ $main_items = $main_items | append (dict "label" "Slides" "url" $link "external" true "icon" "fas fa-desktop" "rank" 41 "idx" 101 "primary" false) }}
+{{ end }}
+
+{{ with $page.Params.url_video }}
+  {{ $link := . }}
+  {{ $resource := $page.Resources.GetMatch . }}
+  {{ if $resource }}{{ $link = $resource.RelPermalink }}{{ else if not (urls.Parse .).Scheme }}{{ $link = . | relURL }}{{ end }}
+  {{ $main_items = $main_items | append (dict "label" "Talk" "url" $link "external" true "icon" "fas fa-play" "rank" 51 "idx" 102 "primary" false) }}
+{{ end }}
+
+{{ with $page.Params.url_code }}
+  {{ $link := . }}
+  {{ $resource := $page.Resources.GetMatch . }}
+  {{ if $resource }}{{ $link = $resource.RelPermalink }}{{ else if not (urls.Parse .).Scheme }}{{ $link = . | relURL }}{{ end }}
+  {{ $main_items = $main_items | append (dict "label" "Code" "url" $link "external" true "icon" "fas fa-code" "rank" 55 "idx" 103 "primary" false) }}
+{{ end }}
+
+{{/* Include coauthor links directly inline (no collapsed toggle button) */}}
+{{ range $coauthor_items }}
+  {{ $main_items = $main_items | append . }}
+{{ end }}
+
+{{ $sorted_main := sort (sort $main_items "idx") "rank" }}
+
+<div class="pub-links-row">
+  {{- range $sorted_main -}}
+    <a class="pub-pill{{ if .primary }} pub-pill-primary{{ end }}" href="{{ .url | safeURL }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>
+      {{- if .icon }}<i class="{{ .icon }}" aria-hidden="true"></i>{{ end -}}
+      <span>{{ .label }}</span>
+    </a>
+  {{- end -}}
+</div>

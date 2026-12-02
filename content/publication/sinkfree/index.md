@@ -1,5 +1,5 @@
 ---
-title: 'Sink-free orientations: a local sampler with applications'
+title: 'Sink-Free Orientations: A Local Sampler with Applications'
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here
@@ -14,7 +14,7 @@ authors:
 # Author notes (optional)
 
 date: '2025-06-24T08:00:00Z'
-doi: ''
+doi: '10.4230/LIPIcs.APPROX/RANDOM.2025.60'
 
 # Schedule page publish date (NOT publication's date).
 publishDate: '2025-06-24T08:00:00Z'
@@ -39,7 +39,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2502.05877
+  url: https://arxiv.org/abs/2502.05877
 - name: RANDOM_ver
   url: https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.APPROX/RANDOM.2025.60
 

@@ -1,5 +1,5 @@
 ---
-title: 'Local Gibbs sampling beyond local uniformity'
+title: 'Local Gibbs Sampling Beyond Local Uniformity'
 
 # Authors
 # If you created a profile for a user (e.g. the default `admin` user), write the username (folder name) here
@@ -38,7 +38,7 @@ featured: true
 # Custom links (uncomment lines below)
 links:
 - name: arXiv
-  url: https://arxiv.org/pdf/2502.10795
+  url: https://arxiv.org/abs/2502.10795
 - name: SODA_ver
   url: https://epubs.siam.org/doi/10.1137/1.9781611978971.41
 - name: slides_SODA26

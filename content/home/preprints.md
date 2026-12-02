@@ -27,5 +27,6 @@ content:
 design:
   # Match the citation format used by the Publications section.
   view: citation
-  columns: '2'
+  columns: '1'
 ---
+<p class="pub-alphabetical-note">Authors are listed alphabetically across preprints and publications, following theoretical computer science convention.</p>
