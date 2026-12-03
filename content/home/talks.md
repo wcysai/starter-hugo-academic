@@ -10,6 +10,19 @@ design:
 <div class="editorial-talk-list">
   <article class="pub-list-item view-citation editorial-pub-item editorial-talk-item">
     <div class="pub-header-row">
+      <h3 class="pub-title">Towards Understanding Computational Phase Transitions</h3>
+    </div>
+    <div class="pub-venue editorial-talk-venue">
+      <em>AutumnFesta 2026</em> (Cross-Project Meeting in Mathematical and Information Sciences / <span style="white-space:nowrap">数理情報系研究プロジェクト横断集会</span>; Poster Session), Osaka, November 23rd, 2026.
+    </div>
+    <div class="pub-links">
+      <div class="pub-links-row">
+        <a class="pub-pill" href="/talks/AutumnFesta2026.pdf" target="_blank" rel="noopener"><i class="fas fa-desktop" aria-hidden="true"></i><span>Slides</span></a>
+      </div>
+    </div>
+  </article>
+  <article class="pub-list-item view-citation editorial-pub-item editorial-talk-item">
+    <div class="pub-header-row">
       <h3 class="pub-title">Sampling and Counting Solutions to Constraint Satisfaction Problems</h3>
     </div>
     <div class="pub-venue editorial-talk-venue">
@@ -26,7 +39,7 @@ design:
       <h3 class="pub-title">Coupling Towards The Past: Local Sampling from Markov Chains</h3>
     </div>
     <div class="pub-venue editorial-talk-venue">
-      <em><a href="https://mp.weixin.qq.com/s/DXRg585lICbdACFDSTGC7w" target="_blank" rel="noopener">New Cornerstone Science Conference</a></em> (新基石科学会议), Guilin, December 6th, 2025 (Flash Talk &amp; Poster Presentation).
+      <em><a href="https://mp.weixin.qq.com/s/DXRg585lICbdACFDSTGC7w" target="_blank" rel="noopener">New Cornerstone Science Conference</a></em> (新基石科学会议; Flash Talk &amp; Poster Presentation), Guilin, December 6th, 2025.
     </div>
     <div class="pub-links">
       <div class="pub-links-row">
