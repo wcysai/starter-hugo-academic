@@ -41,6 +41,8 @@ links:
   url: https://ieeexplore.ieee.org/document/10353137
 - name: SICOMP_ver
   url: https://epubs.siam.org/doi/10.1137/24M1663806
+- name: slides_FOCS23
+  url: 'FOCS23.pdf'
 - name: slides_Shonan23
   url: 'Towards_derandomising_MCMC.pdf'
 - name: Weiming's slides
