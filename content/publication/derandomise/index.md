@@ -43,8 +43,6 @@ links:
   url: https://epubs.siam.org/doi/10.1137/24M1663806
 - name: slides_FOCS23
   url: 'FOCS23.pdf'
-- name: slides_Shonan23
-  url: 'Towards_derandomising_MCMC.pdf'
 - name: Weiming's slides
   url: https://fwm94.github.io/files/slides/deranmcmc/DeMCMCUSTC.pdf
 - name: Weiming's poster
